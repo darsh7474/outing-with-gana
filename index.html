@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    text-align:center;
+    margin-bottom:40px;
+    padding:0 20px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Would you go out with me? Life would be a little more exciting if you said yes ❤️</h1>
+
+<div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+document.addEventListener("mousemove",(e)=>{
+    const rect = noBtn.getBoundingClientRect();
+
+    const x = rect.left + rect.width/2;
+    const y = rect.top + rect.height/2;
+
+    const distance = Math.hypot(
+        e.clientX - x,
+        e.clientY - y
+    );
+
+    if(distance < 120){
+        noBtn.style.left =
+        Math.random()*(window.innerWidth-120)+"px";
+
+        noBtn.style.top =
+        Math.random()*(window.innerHeight-70)+"px";
+    }
+});
+
+document.getElementById("yes").onclick=()=>{
+    window.location.href="date.html";
+};
+</script>
+
+</body>
+</html>

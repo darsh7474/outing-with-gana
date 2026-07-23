@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Confirmed ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.5rem;
+    line-height:1.8;
+}
+
+.heart{
+    position:absolute;
+    font-size:30px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>❤️ Date Confirmed ❤️</h1>
+
+<p id="message"></p>
+</div>
+
+<script>
+const date =
+localStorage.getItem("date");
+
+document.getElementById("message").innerHTML=
+`
+I can't wait to see you on
+<b>${date}</b> ✨<br><br>
+
+Thank you for saying yes ❤️
+`;
+
+for(let i=0;i<25;i++){
+
+const heart =
+document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
